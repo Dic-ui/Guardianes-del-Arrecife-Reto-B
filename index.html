@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Juego educativo interactivo sobre los impactos ecológicos de los corales modificados genéticamente en los arrecifes.">
+<title>Guardianes del Arrecife | Reto B - Biología</title>
+<style>
+:root{
+  --navy:#062b3b;--deep:#073f52;--teal:#087f8c;--aqua:#42d6c5;
+  --sky:#b9f3ee;--sand:#ffe3a6;--coral:#ff806f;--white:#f7ffff;
+  --ink:#103b4a;--muted:#54727b;--glass:rgba(255,255,255,.12);
+  --shadow:0 18px 50px rgba(0,24,38,.22)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--white);
+ background:radial-gradient(circle at 15% 10%,#168e9b 0,transparent 28%),radial-gradient(circle at 85% 25%,#125d78 0,transparent 30%),linear-gradient(155deg,#052b3c,#07556a 55%,#062e49);min-height:100vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+a{color:inherit}
+.shell{width:min(1120px,92%);margin:auto}
+header{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.04em}
+.brand-icon{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--aqua),#fff);display:grid;place-items:center;color:var(--deep);font-size:25px;box-shadow:0 8px 22px #001c2b55}
+.tag{border:1px solid #ffffff35;background:#ffffff12;border-radius:99px;padding:8px 13px;font-size:.78rem;color:#d5f9f4}
+.hero{padding:52px 0 38px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.eyebrow{color:var(--aqua);font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem}
+h1{font-size:clamp(2.5rem,6vw,5rem);line-height:.98;letter-spacing:-.055em;margin:14px 0 20px}
+h1 span{color:var(--aqua)}
+.lead{font-size:1.08rem;line-height:1.7;color:#d3edf0;max-width:660px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{border:0;border-radius:14px;padding:13px 19px;font-weight:850;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.primary{background:linear-gradient(135deg,#62ead4,#b7fff1);color:#063a49;box-shadow:0 9px 25px #00d5bd35}
+.secondary{background:#ffffff14;color:white;border:1px solid #ffffff42}
+.reef-art{min-height:310px;border:1px solid #ffffff25;border-radius:30px;position:relative;overflow:hidden;background:linear-gradient(180deg,#44c4cf22,#001b3533),radial-gradient(ellipse at 50% 100%,#e0a96a 0 5%,transparent 6%),linear-gradient(#1488a5,#07516d 70%,#04394d);box-shadow:var(--shadow)}
+.sun{position:absolute;width:90px;height:90px;border-radius:50%;background:#ffe5a4;right:16%;top:12%;box-shadow:0 0 65px #ffe5a488}
+.bubble{position:absolute;border:2px solid #b9f3ee88;border-radius:50%;width:13px;height:13px;animation:float 5s infinite ease-in-out}
+.b1{left:18%;top:24%}.b2{left:68%;top:44%;animation-delay:1s}.b3{left:35%;top:58%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-22px);opacity:.45}}
+.coral{position:absolute;bottom:0;width:100%;height:56%;display:flex;align-items:end;justify-content:space-around}
+.branch{width:24%;height:100%;position:relative}
+.branch:before,.branch:after,.branch i{content:"";position:absolute;bottom:0;left:48%;width:13px;border-radius:12px;background:linear-gradient(#ff9a83,#ef665f);height:85%;transform-origin:bottom}
+.branch:after{transform:rotate(30deg);height:65%}
+.branch i{transform:rotate(-30deg);height:70%}
+.branch:nth-child(2):before,.branch:nth-child(2):after,.branch:nth-child(2) i{background:linear-gradient(#ffe3a6,#e8a65f)}
+.branch:nth-child(3):before,.branch:nth-child(3):after,.branch:nth-child(3) i{background:linear-gradient(#7ce8d4,#16a99d)}
+.fish{position:absolute;font-size:38px;animation:swim 8s linear infinite}
+.fish.one{top:42%;left:-50px}.fish.two{top:58%;right:-50px;animation-delay:3s;animation-direction:reverse}
+@keyframes swim{to{transform:translateX(430px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 40px}
+.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:18px;padding:17px;text-align:center}
+.stat strong{display:block;font-size:1.45rem;color:var(--aqua)}
+.stat small{color:#c9e6e9}
+.panel{background:#f5ffff;color:var(--ink);border-radius:28px;padding:clamp(20px,4vw,38px);box-shadow:var(--shadow);margin:25px auto 40px}
+.panel-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;flex-wrap:wrap}
+.panel h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 8px;letter-spacing:-.03em}
+.sub{color:var(--muted);line-height:1.6;margin:0}
+.progress-wrap{min-width:180px}
+.progress-label{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;margin-bottom:8px;color:var(--muted)}
+.progress{height:9px;background:#d9eeee;border-radius:99px;overflow:hidden}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#0b8d9b,#4ed9bd);transition:width .4s}
+.game-grid{display:grid;grid-template-columns:1fr 280px;gap:22px;margin-top:26px}
+.question-card{background:white;border:1px solid #dceff0;border-radius:22px;padding:24px;min-height:330px}
+.level{font-size:.75rem;font-weight:900;letter-spacing:.1em;color:#0b8995;text-transform:uppercase}
+.question{font-size:1.3rem;line-height:1.4;font-weight:850;margin:12px 0 18px}
+.context{background:#eaf8f7;border-left:4px solid #1aa99e;border-radius:10px;padding:13px 15px;color:#315d66;line-height:1.55;font-size:.94rem;margin-bottom:18px}
+.answers{display:grid;gap:10px}
+.answer{width:100%;text-align:left;background:#f6fbfb;border:2px solid #dceced;color:var(--ink);padding:13px 15px;border-radius:13px;font-weight:700;line-height:1.45;transition:.18s}
+.answer:hover:not(:disabled){border-color:#0e9e9c;background:#e9fbf7;transform:translateX(3px)}
+.answer.correct{border-color:#15966d;background:#e3f8ed}
+.answer.wrong{border-color:#e46e63;background:#fff0ed}
+.answer:disabled{cursor:default}
+.feedback{margin-top:16px;padding:14px;border-radius:13px;line-height:1.55;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#e2f7ed;color:#155b42}
+.feedback.bad{background:#fff0ec;color:#843d35}
+.side{display:grid;gap:12px;align-content:start}
+.side-card{background:#eaf7f7;border:1px solid #d5ebeb;border-radius:18px;padding:17px}
+.side-card h3{font-size:.95rem;margin:0 0 9px}
+.side-card p{font-size:.9rem;line-height:1.5;color:#496a72;margin:0}
+.score{font-size:2rem;font-weight:950;color:#087f8c}
+.mission-list{display:grid;gap:8px}
+.mission{display:flex;align-items:center;gap:9px;font-size:.84rem;font-weight:750;color:#55727a}
+.mission b{width:25px;height:25px;display:grid;place-items:center;background:#d7eded;border-radius:50%;color:#0c7882}
+.mission.active{color:#087f8c}.mission.done b{background:#c9f2df;color:#16734e}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.hint{font-size:.82rem;color:#69838a}
+.result{display:none;text-align:center;padding:20px 8px}
+.result.show{display:block}
+.result .medal{font-size:4rem}
+.result h2{font-size:2.2rem}
+.result p{max-width:650px;margin:12px auto;color:#4c6d75;line-height:1.7}
+.result-score{font-size:3rem;font-weight:950;color:#078894}
+.reflection{background:#eaf7f7;border-radius:18px;padding:18px;text-align:left;margin:22px auto;max-width:700px;line-height:1.6}
+footer{padding:20px 0 35px;text-align:center;color:#c3e2e6;font-size:.85rem;line-height:1.7}
+footer strong{color:var(--aqua)}
+.hidden{display:none!important}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:28px}.reef-art{min-height:240px}.game-grid{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,1fr)}.side-card:last-child{grid-column:1/-1}}
+@media(max-width:520px){header{align-items:flex-start}.tag{font-size:.68rem}.stats{gap:7px}.stat{padding:12px 5px}.stat strong{font-size:1.15rem}.side{grid-template-columns:1fr}.side-card:last-child{grid-column:auto}.question-card{padding:17px}.controls .btn{flex:1}}
+</style>
+</head>
+<body>
+<header class="shell">
+  <div class="brand"><div class="brand-icon">🐠</div><div>OCEAN LAB<br><small style="font-weight:600;color:#bce8e9">BIOLOGÍA INTERACTIVA</small></div></div>
+  <div class="tag">UNAD · BIOLOGÍA · RETO B</div>
+</header>
+
+<main class="shell">
+<section class="hero">
+  <div>
+    <div class="eyebrow">Misión educativa · Ecosistemas marinos</div>
+    <h1>Guardianes<br>del <span>Arrecife</span></h1>
+    <p class="lead">¿Qué pasaría si los corales editados genéticamente desplazaran a los corales nativos? Explora el arrecife, supera desafíos ecológicos y toma decisiones para proteger la biodiversidad marina.</p>
+    <div class="hero-actions">
+      <button class="btn primary" onclick="document.getElementById('juego').scrollIntoView({behavior:'smooth'})">🌊 Comenzar misión</button>
+      <button class="btn secondary" onclick="showRules()">📘 Cómo jugar</button>
+    </div>
+  </div>
+  <div class="reef-art" aria-label="Ilustración decorativa de un arrecife submarino">
+    <div class="sun"></div><div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+    <div class="fish one">🐟</div><div class="fish two">🐠</div>
+    <div class="coral"><div class="branch"><i></i></div><div class="branch"><i></i></div><div class="branch"><i></i></div><div class="branch"><i></i></div></div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Información del juego">
+  <div class="stat"><strong>5</strong><small>Desafíos ecológicos</small></div>
+  <div class="stat"><strong>100</strong><small>Puntos posibles</small></div>
+  <div class="stat"><strong>1</strong><small>Misión: salvar el arrecife</small></div>
+</section>
+
+<section class="panel" id="juego">
+  <div class="panel-head">
+    <div><div class="eyebrow" style="color:#0b8995">Centro de operaciones</div><h2>Tu misión comienza aquí</h2><p class="sub">Lee cada situación y selecciona la respuesta que mejor explique sus consecuencias ecológicas.</p></div>
+    <div class="progress-wrap"><div class="progress-label"><span>PROGRESO</span><span id="progressText">0 de 5</span></div><div class="progress"><div id="progressBar"></div></div></div>
+  </div>
+
+  <div id="gameArea" class="game-grid">
+    <div class="question-card">
+      <div class="level" id="level">DESAFÍO 01 · ESTRUCTURA DEL ARRECIFE</div>
+      <div class="question" id="question">Cargando misión...</div>
+      <div class="context" id="context"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="controls"><span class="hint" id="hint">Selecciona una respuesta para continuar.</span><button class="btn primary hidden" id="nextBtn" onclick="nextQuestion()">Siguiente desafío →</button></div>
+    </div>
+    <aside class="side">
+      <div class="side-card"><h3>⭐ Tu puntuación</h3><div class="score"><span id="score">0</span><small style="font-size:.9rem;color:#5c7c83"> / 100</small></div><p>Gana 20 puntos por cada respuesta correcta.</p></div>
+      <div class="side-card"><h3>🧭 Ruta de aprendizaje</h3><div class="mission-list" id="missionList"></div></div>
+      <div class="side-card"><h3>💡 Consejo del biólogo</h3><p id="tip">Un arrecife sano no es solo coral: es una estructura que sostiene numerosas formas de vida.</p></div>
+    </aside>
+  </div>
+
+  <div class="result" id="result">
+    <div class="medal" id="medal">🏆</div><div class="eyebrow">Misión completada</div><h2 id="resultTitle">¡Buen trabajo, guardián!</h2>
+    <div class="result-score"><span id="finalScore">0</span>/100</div>
+    <p id="resultMessage"></p>
+    <div class="reflection"><strong>🌎 Reflexión final</strong><br>La resistencia al calor puede ser una ventaja para ciertos corales, pero no debe evaluarse únicamente por la supervivencia de la variedad editada. La diversidad de especies, la complejidad del hábitat y las relaciones ecológicas también son esenciales para la salud del arrecife. La restauración debe acompañarse de evaluación científica, monitoreo y medidas para reducir el calentamiento global.</div>
+    <button class="btn primary" onclick="restartGame()">↻ Volver a jugar</button>
+  </div>
+</section>
+
+<section class="panel" style="margin-top:0">
+  <div class="eyebrow" style="color:#0b8995">Aprende y reflexiona</div>
+  <h2>¿Por qué importa la biodiversidad del arrecife?</h2>
+  <p class="sub" style="margin-top:10px">Los arrecifes construyen hábitats tridimensionales con grietas, cuevas y superficies que ofrecen refugio, alimento y zonas de reproducción. Si una especie de coral editado desplaza a las especies nativas, pueden cambiar la forma y complejidad del hábitat, las comunidades de peces e invertebrados, las redes alimentarias y la resiliencia del ecosistema. El resultado dependerá de las especies involucradas, sus interacciones y las condiciones ambientales; no es inevitable que todos los corales editados produzcan el mismo efecto.</p>
+</section>
+</main>
+
+<footer class="shell">
+  <div>Desarrolladora: <strong>Yury Karina Ramirez Ospino</strong></div>
+  <div>Actividad académica · Universidad Nacional Abierta y a Distancia (UNAD) · Curso Biología · Reto 5</div>
+  <div style="margin-top:8px">Recurso educativo interactivo. Contenido con fines académicos.</div>
+</footer>
+
+<script>
+const missions = [
+ {name:"Estructura del arrecife",tip:"La estructura tridimensional crea microhábitats: no todas las formas de coral ofrecen el mismo refugio.",q:"Si el coral editado desplaza a las especies nativas, ¿cuál podría ser una consecuencia directa?",c:"Piensa en la forma física del arrecife y en los organismos que dependen de sus cavidades y ramificaciones.",a:["El arrecife siempre aumenta su complejidad y todas las especies se benefician.","Podría cambiar la estructura tridimensional y reducir o transformar los refugios disponibles para otros organismos.","Desaparece inmediatamente toda la vida marina del océano."],correct:1,why:"Correcto. Las distintas especies de coral aportan formas y estructuras diferentes. Su reemplazo puede simplificar o modificar el hábitat y afectar a las especies que lo utilizan."},
+ {name:"Biodiversidad marina",tip:"La biodiversidad incluye variedad de especies, diversidad genética y variedad de ecosistemas.",q:"¿Qué grupo de organismos podría verse afectado si cambia la estructura del arrecife?",c:"Los peces pequeños, crustáceos, moluscos y otros invertebrados utilizan el arrecife para alimentarse, esconderse o reproducirse.",a:["Únicamente los corales; los demás organismos no dependen de ellos.","Solo los mamíferos terrestres que viven lejos del mar.","Peces e invertebrados que dependen del arrecife como refugio, alimento o zona de reproducción."],correct:2,why:"Así es. Muchos peces e invertebrados dependen de la arquitectura coralina. Un cambio en el hábitat puede modificar su abundancia, distribución y supervivencia."},
+ {name:"Redes tróficas",tip:"Un cambio en el hábitat puede alterar quién se alimenta de quién y la disponibilidad de recursos.",q:"¿Cómo podría afectar el desplazamiento de corales nativos a las redes alimentarias?",c:"Considera que una modificación del hábitat puede alterar las poblaciones de organismos que sirven de alimento a otras especies.",a:["Podría modificar la disponibilidad de alimento y las relaciones entre depredadores y presas.","No tendría ningún efecto porque las redes alimentarias son independientes del hábitat.","Todos los depredadores aumentarían necesariamente su población."],correct:0,why:"Correcto. Si cambian las comunidades de peces e invertebrados, también pueden cambiar las relaciones de alimentación y el flujo de energía dentro del ecosistema."},
+ {name:"Resiliencia ecológica",tip:"La diversidad puede aportar distintas respuestas frente a enfermedades, perturbaciones y cambios ambientales.",q:"¿Por qué el predominio de una sola variedad de coral puede representar un riesgo?",c:"Piensa qué ocurriría si una enfermedad o condición ambiental afectara de forma similar a la población dominante.",a:["Porque una población uniforme garantiza que el arrecife nunca se enferme.","Porque la pérdida de diversidad puede reducir opciones de respuesta ante nuevas perturbaciones y aumentar la vulnerabilidad del ecosistema.","Porque impide que el coral realice fotosíntesis."],correct:1,why:"Muy bien. Una menor diversidad puede reducir la capacidad de respuesta del ecosistema ante perturbaciones. La resistencia térmica no garantiza resistencia a enfermedades ni estabilidad ecológica."},
+ {name:"Decisiones responsables",tip:"La innovación biotecnológica debe evaluarse junto con la conservación, la participación comunitaria y el monitoreo.",q:"¿Cuál sería la decisión más responsable antes de introducir corales editados a gran escala?",c:"Una intervención responsable debe anticipar riesgos y comparar beneficios con posibles efectos sobre especies nativas y comunidades humanas.",a:["Liberarlos de inmediato en todos los arrecifes sin realizar pruebas.","Sustituir todas las especies nativas para facilitar el manejo.","Realizar evaluaciones de riesgo, ensayos controlados, monitoreo ecológico y participación de las comunidades locales."],correct:2,why:"Excelente decisión. La evaluación previa, el monitoreo a largo plazo y la participación comunitaria ayudan a detectar impactos y tomar decisiones adaptativas."}
+];
+let current=0,score=0,answered=false,results=[];
+const $=id=>document.getElementById(id);
+function render(){
+ const m=missions[current];answered=false;
+ $("level").textContent=`DESAFÍO ${String(current+1).padStart(2,"0")} · ${m.name.toUpperCase()}`;
+ $("question").textContent=m.q;$("context").textContent=m.c;$("tip").textContent=m.tip;
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("nextBtn").classList.add("hidden");$("hint").textContent="Selecciona una respuesta para continuar.";
+ $("answers").innerHTML="";
+ m.a.forEach((answer,i)=>{
+  const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;
+  b.addEventListener("click",()=>choose(i));$("answers").appendChild(b);
+ });
+ updateStatus();
+}
+function choose(index){
+ if(answered)return;answered=true;
+ const m=missions[current],correct=index===m.correct;
+ if(correct)score+=20;results.push(correct);
+ [...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===m.correct)b.classList.add("correct");else if(i===index)b.classList.add("wrong")});
+ const f=$("feedback");f.className="feedback show "+(correct?"good":"bad");
+ f.innerHTML=(correct?"<strong>✓ ¡Respuesta correcta!</strong> ":"<strong>✗ Esta vez no.</strong> ")+m.why;
+ $("hint").textContent=correct?"¡Has ganado 20 puntos!":"Revisa la explicación y aprende para el siguiente desafío.";
+ $("nextBtn").classList.remove("hidden");$("nextBtn").textContent=current===missions.length-1?"Ver resultado →":"Siguiente desafío →";
+ updateStatus();
+}
+function updateStatus(){
+ $("score").textContent=score;$("progressText").textContent=`${results.length} de ${missions.length}`;
+ $("progressBar").style.width=(results.length/missions.length*100)+"%";
+ $("missionList").innerHTML=missions.map((m,i)=>`<div class="mission ${i===current?"active":""} ${i<results.length?"done":""}"><b>${i<results.length?"✓":i+1}</b><span>${m.name}</span></div>`).join("");
+}
+function nextQuestion(){if(!answered)return;if(current<missions.length-1){current++;render()}else finish()}
+function finish(){
+ $("gameArea").classList.add("hidden");$("result").classList.add("show");$("progressBar").style.width="100%";
+ $("finalScore").textContent=score;
+ let correct=results.filter(Boolean).length;
+ $("medal").textContent=score===100?"🏆":score>=60?"🐬":"🐚";
+ $("resultTitle").textContent=score===100?"¡Arrecife protegido!":score>=60?"¡Gran trabajo, guardián!":"¡Sigue explorando!";
+ $("resultMessage").textContent=`Respondiste correctamente ${correct} de ${missions.length} desafíos. ${score===100?"Demostraste un excelente dominio de las relaciones ecológicas y la conservación marina.":score>=60?"Comprendes los principales riesgos ecológicos. Repasa las explicaciones para fortalecer tu aprendizaje.":"Cada intento ayuda a comprender mejor el ecosistema. Vuelve a jugar y revisa las explicaciones de cada desafío."}`;
+}
+function restartGame(){current=0;score=0;answered=false;results=[];$("result").classList.remove("show");$("gameArea").classList.remove("hidden");render();$("juego").scrollIntoView({behavior:"smooth"})}
+function showRules(){alert("CÓMO JUGAR\n\n1. Lee el contexto de cada desafío.\n2. Selecciona una de las tres respuestas.\n3. Revisa la explicación para aprender.\n4. Completa los cinco desafíos.\n5. Obtén hasta 100 puntos.\n\nCada respuesta correcta vale 20 puntos. ¡Tu misión es comprender cómo proteger la biodiversidad del arrecife!")}
+render();
+</script>
+</body>
+</html>
